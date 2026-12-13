@@ -23,6 +23,7 @@ export const ch4Data: ChapterData = {
       id: 'ch4-c1',
       title: '1. 消費者效用極大化條件（Consumer Optimum）',
       summary: '在預算花完的前提下，花在每一種商品的「最後 1 塊錢」所帶來的邊際效用必須相等。',
+      analogy: '白話就是「CP 值要相等」！如果你花最後 1 塊錢買珍珠奶茶的爽度（MU/P）比買雞排高，那你一定會把買雞排的錢挪去買珍奶，直到兩邊最後 1 塊錢的 CP 值完全一樣才停手。',
       bullets: [
         '圖形意義：預算限制線與最高可及無異曲線「相切」，即兩者斜率相等（\\(MRS = P_X / P_Y\\)）。',
         '若 \\(MU_X / P_X > MU_Y / P_Y\\)（即 \\(MRS > P_X / P_Y\\)）：最後 1 元買 X 較划算，應多買 X、少買 Y。',
@@ -36,6 +37,7 @@ export const ch4Data: ChapterData = {
       id: 'ch4-c2',
       title: '2. 無異曲線四大特性與特殊偏好形狀',
       summary: '無異曲線的橫縱軸代表「兩種商品的消費數量」（不是效用值！）。',
+      analogy: '無異曲線就像「地圖上的等高線」：同一條線代表「一樣爽」的不同餐點組合；往右上方爬等高線（買更多東西）就越爽；而兩條不同高度的等高線當然不可能相交！',
       bullets: [
         '四大特性：(1) 越往右上方（東北方）效用越高；(2) 負斜率；(3) 任兩條無異曲線絕不相交；(4) 一般財貨因 MRS 遞減，曲線凸向原點（bowed inward）。',
         '完全替代品（Perfect Substitutes）：MRS 為常數，無異曲線為負斜率直線，常出現角解（全買性價比高的那一種）。',
@@ -49,6 +51,7 @@ export const ch4Data: ChapterData = {
       id: 'ch4-c3',
       title: '3. 預算限制線移動與特殊分段收費',
       summary: '預算限制式 \\(P_X X + P_Y Y = I\\) 決定消費者的可及集合。',
+      analogy: '預算線就是「你錢包的邊界」：加薪（I 上升）整條牆往外推；單一商品打折（Px 下降）就像牆的一端往外張開，讓你用同樣的錢能買到更多打折品。',
       bullets: [
         '所得 \\(I\\) 增加（或 \\(P_X, P_Y\\) 同比例下降）：預算線平行外移，斜率不變。',
         '單一商品價格 \\(P_X\\) 下降：Y 軸截距 \\(I/P_Y\\) 不變，X 軸截距 \\(I/P_X\\) 變大，預算線繞 Y 截距向外旋轉變平緩。',
@@ -60,6 +63,7 @@ export const ch4Data: ChapterData = {
       id: 'ch4-c4',
       title: '4. 替代效果（SE）與所得效果（IE）分解',
       summary: '當 \\(P_X\\) 下降時，總效果（TE）可拆成沿原無異曲線移動的 SE，與跳到新無異曲線的 IE。',
+      analogy: '手搖飲突然半價時，你多買兩杯有兩個心理原因：(1) 替代效果「它變便宜了，改喝它少買咖啡」；(2) 所得效果「省下來的錢讓我感覺變有錢，整個人更大方了」。',
       bullets: [
         '替代效果（SE）：永遠與價格變動「反方向」（\\(P_X \\downarrow \\Rightarrow X \\uparrow\\)）。',
         '正常財（Normal Good）：\\(P_X \\downarrow\\) 實質所得上升，IE 使 \\(X \\uparrow\\)（與 SE 同向）。',
@@ -68,6 +72,32 @@ export const ch4Data: ChapterData = {
       ],
       formula: 'TE = SE + IE',
       examTip: '注意「高所得家庭子女數較少」不能直接推論子女是劣等財，因為養育的機會成本上升屬於替代效果！',
+    },
+  ],
+  traps: [
+    {
+      id: 'ch4-t1',
+      myth: '無異曲線圖的橫軸與縱軸代表「兩種商品的效用水準」。',
+      truth: '橫縱軸代表的是「兩種商品的消費數量（X, Y）」！效用水準是由「哪一條無異曲線（越往右上方越高）」來表示。',
+      source: 'Ch.4 練習題 #10',
+    },
+    {
+      id: 'ch4-t2',
+      myth: '同一條無異曲線上的兩點，因為效用一樣，所以邊際替代率（MRS）也一樣。',
+      truth: '錯！一般凸向原點的無異曲線斜率一直在變，越往右下越平緩，代表 MRS 遞減。',
+      source: 'Ch.4 練習題 #8',
+    },
+    {
+      id: 'ch4-t3',
+      myth: '價格下跌時，只要所得效果讓人少買（劣等財），就一定違反需求法則。',
+      truth: '一般劣等財雖然 IE 讓人少買，但只要 |SE| > |IE|，總需求量仍會上升！只有極端到 |IE| > |SE| 才是季芬財。',
+      source: 'Ch.4 練習題 #16',
+    },
+    {
+      id: 'ch4-t4',
+      myth: '完全互補品（如咖啡配奶精）降價時，也會有替代效果。',
+      truth: '完全互補品的 L 型曲線沒有平滑彎弧，價格變動時「替代效果永遠為 0（SE = 0）」，總效果 100% 來自所得效果。',
+      source: 'Ch.4 計算題 #7、#11',
     },
   ],
   quizzes: [
@@ -233,6 +263,12 @@ export const ch4Data: ChapterData = {
           ['財貨 Y 總效用 (TUy)', '0', '16', '24', '30', '34', '34'],
         ],
       },
+      interactiveChecks: [
+        { id: 'c4w1-x', label: '最適 X 數量', unit: '單位', expected: 3, genericHint: '找 MUx/Px = MUy/Py 且總支出 ≤ 14 的組合。' },
+        { id: 'c4w1-y', label: '最適 Y 數量', unit: '單位', expected: 2, genericHint: '當 Y = 2 時，MUy = 24 - 16 = 8，MUy/Py = 8/2 = 4。' },
+        { id: 'c4w1-i', label: '剩餘所得 I*', unit: '元', expected: 1, specificMistakes: [{ value: 0, message: '再算一次總支出：3×3 + 2×2 = 13 元，14 元扣掉 13 元還剩 1 元喔！' }], genericHint: '總所得 14 元減去 (3·X* + 2·Y*)。' },
+        { id: 'c4w1-tu', label: '最大總效用 TU', unit: '單位', expected: 79, genericHint: '查表將 TUx(X=3) 與 TUy(Y=2) 相加：55 + 24。' },
+      ],
       hints: [
         '先由總效用相減求出各單位的邊際效用 \\(MU_X\\) 與 \\(MU_Y\\)。',
         '再各自除以價格（\\(P_X=3, P_Y=2\\)），算出每塊錢的邊際效用 \\(MU_X/P_X\\) 與 \\(MU_Y/P_Y\\)。',
@@ -264,6 +300,10 @@ export const ch4Data: ChapterData = {
       title: '「東華 KTV」分段收費預算限制線',
       prompt:
         '小林有現金 1500 元，想帶朋友去「東華 KTV」唱歌。收費方式為「包廂費 300 元，免費歡唱 3 個小時，3 個小時後若想繼續唱則每小時收費 150 元」。請寫出並說明小林的預算限制線（X 為唱歌小時數，Y 為其他商品）。',
+      interactiveChecks: [
+        { id: 'c4w2-rem', label: '扣完包廂費剩餘預算', unit: '元', expected: 1200, genericHint: '1500 元先扣除 300 元固定包廂費。' },
+        { id: 'c4w2-max', label: '最多可唱幾小時（X 截距）', unit: '小時', expected: 11, specificMistakes: [{ value: 8, message: '8 小時是 1200÷150 續唱的時數，別忘了加上原本免費歡唱的 3 小時！' }, { value: 10, message: '記得先扣 300 元包廂費，再用剩下的 1200 元 ÷ 150 元 + 免費 3 小時！' }], genericHint: '免費 3 小時 + (1200 ÷ 150) 續唱小時。' },
+      ],
       hints: [
         '只要進場唱歌（\\(0 < X \\le 3\\)），就必須先付 300 元包廂費，剩下 1200 元可買其他商品 Y。',
         '超過 3 小時後（\\(X \\ge 3\\)），多唱的 \\((X - 3)\\) 小時每小時要再付 150 元。',
@@ -287,6 +327,11 @@ export const ch4Data: ChapterData = {
       title: '完全互補品三財貨最適消費（咖啡 + 糖 + 奶精）',
       prompt:
         '小林喝咖啡固定比例為：1 杯咖啡（X）、2 顆糖（Y）、3 顆奶精（Z）。市場價格 \\(P_X = 40\\) 元、\\(P_Y = 2\\) 元、\\(P_Z = 3\\) 元，總預算 265 元，求小林最適消費數量 X、Y、Z。',
+      interactiveChecks: [
+        { id: 'c4w3-x', label: '咖啡 X', unit: '杯', expected: 5, genericHint: '1 組套組成本 = 40×1 + 2×2 + 3×3 = 53 元，用 265 ÷ 53。' },
+        { id: 'c4w3-y', label: '糖 Y', unit: '顆', expected: 10, genericHint: '每杯咖啡配 2 顆糖，Y = 2X。' },
+        { id: 'c4w3-z', label: '奶精 Z', unit: '顆', expected: 15, genericHint: '每杯咖啡配 3 顆奶精，Z = 3X。' },
+      ],
       hints: [
         '完全互補品一定會消費在固定比例線上：\\(Y = 2X\\)、\\(Z = 3X\\)。',
         '把一組「完整咖啡套組」的成本算出來，直接除以總預算！',
