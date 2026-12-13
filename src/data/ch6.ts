@@ -1,0 +1,181 @@
+import type { ChapterData } from '../types/econ';
+
+export const ch6Data: ChapterData = {
+  id: 'ch6',
+  code: 'Ch.6',
+  title: '完全競爭市場的廠商決策',
+  enTitle: 'Firms in Competitive Markets',
+  mankiwRef: 'Mankiw Ch.14',
+  badge: '期末進度預習',
+  overview:
+    '承接 Ch.5 的成本曲線，本章分析「價格接受者（Price Taker）」在短期如何決定產量與是否歇業，以及長期自由進出如何使市場趨於零經濟利潤均衡。',
+  terms: [
+    { en: 'Price Taker', zh: '價格接受者', note: '個別廠商面對水平需求線，P = AR = MR' },
+    { en: 'Profit Maximization (MR = MC)', zh: '利潤極大化條件', note: '完全競爭下為 P = MC（且 MC 位於上升段）' },
+    { en: 'Shutdown Point', zh: '短期歇業點', note: 'P < min AVC 時停產，只賠固定成本' },
+    { en: 'Sunk Cost', zh: '沉沒成本', note: '已發生無法回收的成本（如短期 TFC），不影響決策' },
+    { en: 'Exit / Entry (Long Run)', zh: '長期退出 / 進入', note: 'P < min ATC 退出；P > min ATC 吸引新廠商進入' },
+    { en: 'Zero Economic Profit', zh: '長期零經濟利潤', note: '長期均衡 P = MC = min ATC（有效率規模）' },
+  ],
+  concepts: [
+    {
+      id: 'ch6-c1',
+      title: '1. 完全競爭市場特徵與收益結構',
+      summary: '買賣雙方眾多、商品同質、長期可自由進出，個別廠商無法影響市場價格。',
+      bullets: [
+        '個別廠商面對「完全彈性（水平）」的需求曲線：多賣一單位永遠只能賣市價 P。',
+        '因此對完全競爭廠商而言：\\(P = AR = MR\\) 恆成立。',
+        '利潤極大化黃金法則：在 \\(MR = MC\\)（即 \\(P = MC\\) 且 MC 遞增段）決定產量 \\(Q^*\\)。',
+      ],
+      formula: 'P = AR = MR = MC',
+    },
+    {
+      id: 'ch6-c2',
+      title: '2. 短期決策：虧損就要關門嗎？（歇業點 vs 損益兩平點）',
+      summary: '短期內固定成本 TFC 是「沉沒成本」，即使停產也要付，所以只要營業能賺回變動成本就該繼續撐！',
+      bullets: [
+        '\\(P > \\min ATC\\)：賺取正經濟利潤（超額利潤）。',
+        '\\(P = \\min ATC\\)：損益兩平點，經濟利潤 = 0（剛好賺到正常利潤）。',
+        '\\(\\min AVC \\le P < \\min ATC\\)：雖有虧損，但 \\(TR \\ge TVC\\)，多賺的錢可補貼部分固定成本，**繼續營業虧得比停產少**！',
+        '\\(P < \\min AVC\\)：連變動成本都賺不回來，賣越多虧越多，應立即**短期歇業（Q = 0）**。',
+      ],
+      formula: '\\text{短期歇業條件：} P < \\min AVC \\quad (\\text{即 } TR < TVC)',
+      examTip: '完全競爭廠商的「短期供給曲線」＝ 位於 AVC 最低點以上的 MC 曲線！',
+    },
+    {
+      id: 'ch6-c3',
+      title: '3. 長期均衡：自由進出與零經濟利潤',
+      summary: '長期所有成本皆可變動（無固定成本），只要虧損就永久退出，只要有超額利潤就吸引新廠商進入。',
+      bullets: [
+        '長期退出條件：\\(P < \\min ATC\\)；長期供給曲線＝位於 ATC 最低點以上的 MC 曲線。',
+        '長期均衡點：所有留在市場的廠商皆賺取「零經濟利潤（但會計利潤為正）」，且生產在最低平均總成本（有效率規模）。',
+      ],
+      formula: 'P = MC = \\min ATC \\quad \\Longrightarrow \\quad \\text{Economic Profit} = 0',
+    },
+  ],
+  quizzes: [
+    {
+      id: 'ch6-q01',
+      source: 'Ch.6 核心精選 #1',
+      question: 'For a firm in a perfectly competitive market, the price of the good is always equal to',
+      options: [
+        'average revenue and marginal revenue.',
+        'total revenue divided by marginal cost.',
+        'marginal cost at all levels of output.',
+        'average total cost in the short run.',
+      ],
+      answerIndex: 0,
+      explanation: '完全競爭廠商為價格接受者，每多賣 1 單位都以相同市價 P 成交，故 P = AR = MR 恆成立。',
+    },
+    {
+      id: 'ch6-q02',
+      source: 'Ch.6 核心精選 #2',
+      question: 'A competitive firm should shut down in the short run if market price falls below',
+      options: [
+        'minimum average total cost (ATC).',
+        'minimum average variable cost (AVC).',
+        'average fixed cost (AFC).',
+        'marginal cost (MC).',
+      ],
+      answerIndex: 1,
+      explanation: '短期內 TFC 為沉沒成本；只要 P < min AVC（即 TR < TVC），繼續生產的虧損會超過 TFC，故應短期歇業。',
+    },
+    {
+      id: 'ch6-q03',
+      source: 'Ch.6 核心精選 #3',
+      question:
+        'A competitive firm’s short-run supply curve is the portion of its marginal cost curve that lies above',
+      options: [
+        'average total cost.',
+        'average fixed cost.',
+        'average variable cost.',
+        'zero.',
+      ],
+      answerIndex: 2,
+      explanation: '當 P ≥ min AVC 時廠商沿著 P = MC 決定供給量；當 P < min AVC 時供給量為 0，故短期供給曲線為 AVC 最低點以上的 MC 曲線。',
+    },
+    {
+      id: 'ch6-q04',
+      source: 'Ch.6 核心精選 #4',
+      question:
+        'Suppose a competitive firm produces 100 units at a market price of $10. Its ATC is $12 and its AVC is $8. In the short run, this firm should',
+      options: [
+        'shut down immediately because it is losing $200.',
+        'continue to operate in the short run because price exceeds AVC.',
+        'raise its price to $12 to break even.',
+        'expand output until ATC falls below $10.',
+      ],
+      answerIndex: 1,
+      explanation:
+        '繼續生產虧損 ($10 - $12) × 100 = -$200；但固定成本 TFC = ($12 - $8) × 100 = $400，若歇業會虧 -$400！因為 P ($10) > AVC ($8)，繼續營業較划算。',
+    },
+    {
+      id: 'ch6-q05',
+      source: 'Ch.6 核心精選 #5',
+      question:
+        'In the long-run equilibrium of a competitive market with free entry and exit, firms are operating at',
+      options: [
+        'the minimum of their average variable cost curve.',
+        'positive economic profit and positive accounting profit.',
+        'their efficient scale (minimum of ATC) with zero economic profit.',
+        'zero accounting profit.',
+      ],
+      answerIndex: 2,
+      explanation: '自由進出最終會使價格回到 min ATC，廠商在有效率規模生產，經濟利潤為 0（但會計利潤為正，足以支付隱藏成本）。',
+    },
+    {
+      id: 'ch6-q06',
+      source: 'Ch.6 核心精選 #6',
+      question:
+        'When a competitive firm currently produces where MR > MC, the firm can increase its profit by',
+      options: [
+        'decreasing output.',
+        'increasing output.',
+        'increasing its selling price.',
+        'shutting down.',
+      ],
+      answerIndex: 1,
+      explanation: '當 MR > MC，代表多生產 1 單位增加的收益大於增加的成本，因此「增加產量」可以提高總利潤，直到 MR = MC。',
+    },
+  ],
+  workedExamples: [
+    {
+      id: 'ch6-w01',
+      source: 'Ch.6 經典計算 #1',
+      title: '由三次成本函數求完全競爭廠商的歇業價與最適產量',
+      prompt:
+        '某完全競爭廠商短期總成本為 \\(TC(Q) = 256 + 60Q - 12Q^2 + Q^3\\)。(a) 求短期歇業價格；(b) 若市價 \\(P = 87\\)，求最適產量 \\(Q^*\\) 與經濟利潤。',
+      hints: [
+        '歇業價格 = AVC 最低點，先求 \\(AVC(Q)\\) 再微分找最低點。',
+        '令 \\(P = MC(Q)\\) 解二次方程式，取 MC 遞增段（較大的根）！',
+      ],
+      solutionSteps: [
+        {
+          label: '(a) 求短期歇業價格（min AVC）',
+          content: '由 \\(TVC = 60Q - 12Q^2 + Q^3\\) 得 \\(AVC = 60 - 12Q + Q^2\\)。令 \\(dAVC/dQ = -12 + 2Q = 0 \\Rightarrow Q = 6\\)。',
+          formula: '\\min AVC = 60 - 12(6) + 6^2 = 24 \\quad (P < 24\\text{ 即歇業})',
+        },
+        {
+          label: '(b) 市價 P = 87 時的最適產量與利潤',
+          content: '令 \\(MC = 60 - 24Q + 3Q^2 = 87 \\Rightarrow 3Q^2 - 24Q - 27 = 0 \\Rightarrow Q^2 - 8Q - 9 = 0\\)，解得 \\(Q^* = 9\\)（負根不合）。',
+          formula: 'TR = 87 \\times 9 = 783, \\quad TC(9) = 256 + 540 - 972 + 729 = 553 \\implies \\pi = 783 - 553 = +\\$230',
+        },
+      ],
+    },
+    {
+      id: 'ch6-w02',
+      source: 'Ch.6 觀念辨析 #2',
+      title: '為何完全競爭長期「經濟利潤為零」，廠商還願意留在市場？',
+      prompt:
+        '既然完全競爭市場長期均衡時每家廠商的經濟利潤都等於 0，為什麼老闆不乾脆收掉去上班？',
+      hints: ['回想 Ch.5 的定義：經濟利潤已經扣掉了什麼成本？'],
+      solutionSteps: [
+        {
+          label: '核心關鍵：零經濟利潤 = 正的會計利潤（正常利潤）',
+          content:
+            '經濟成本已包含老闆放棄原工作的薪水與自有資金利息（隱藏成本）。因此經濟利潤 = 0 代表老闆從公司賺到的「會計利潤」剛好完全彌補他的所有機會成本，繼續經營與去上班同樣划算，故無誘因退出。',
+        },
+      ],
+    },
+  ],
+};
