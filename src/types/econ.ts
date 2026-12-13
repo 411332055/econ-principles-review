@@ -12,10 +12,18 @@ export interface ConceptCard {
   id: string;
   title: string;
   summary: string;
+  analogy?: string; // Plain-language everyday analogy
   bullets: string[];
   formula?: string; // Pure LaTeX without delimiters
   formulaNote?: string;
   examTip?: string;
+}
+
+export interface ExamTrap {
+  id: string;
+  myth: string; // "你以為..."
+  truth: string; // "其實是..."
+  source?: string;
 }
 
 export interface QuizQuestion {
@@ -31,6 +39,17 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface InteractiveCheck {
+  id: string;
+  label: string;
+  placeholder?: string;
+  unit?: string;
+  expected: number;
+  tolerance?: number;
+  specificMistakes?: { value: number; message: string }[];
+  genericHint: string;
+}
+
 export interface WorkedExample {
   id: string;
   source: string;
@@ -40,6 +59,7 @@ export interface WorkedExample {
     headers: string[];
     rows: string[][];
   };
+  interactiveChecks?: InteractiveCheck[];
   hints: string[];
   solutionSteps: {
     label: string;
@@ -58,8 +78,19 @@ export interface ChapterData {
   overview: string;
   terms: TermPair[];
   concepts: ConceptCard[];
+  traps: ExamTrap[];
   quizzes: QuizQuestion[];
   workedExamples: WorkedExample[];
+}
+
+export interface KeywordRadarItem {
+  id: string;
+  chapter: 'Ch.4' | 'Ch.5' | 'Ch.6';
+  keyword: string;
+  zhKeyword: string;
+  firstStep: string;
+  formula?: string;
+  pitfall: string;
 }
 
 export interface ProgressState {

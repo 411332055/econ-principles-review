@@ -10,6 +10,7 @@ import {
   CalendarClock,
   GraduationCap,
   RotateCcw,
+  Crosshair,
 } from 'lucide-react';
 import type { ChapterId, StepKey } from './types/econ';
 import { CHAPTERS, getChapter } from './data/chapters';
@@ -20,8 +21,9 @@ import { StepQuiz } from './components/StepQuiz';
 import { StepWorked } from './components/StepWorked';
 import { MistakeBook } from './components/MistakeBook';
 import { CheatSheetView } from './components/CheatSheetView';
+import { KeywordRadar } from './components/KeywordRadar';
 
-type ViewMode = ChapterId | 'mistakes' | 'cheatsheet';
+type ViewMode = ChapterId | 'mistakes' | 'cheatsheet' | 'radar';
 
 const STEPS: { key: StepKey; label: string; short: string; icon: React.ReactNode }[] = [
   { key: 'concept', label: '1. 核心觀念', short: '觀念', icon: <BookOpen className="w-4 h-4" /> },
@@ -172,6 +174,17 @@ export function App() {
               考前衝刺工具
             </div>
             <button
+              onClick={() => setView('radar')}
+              className={`w-full flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition cursor-pointer border ${
+                view === 'radar'
+                  ? 'bg-teal-50 border-teal-300 text-teal-900'
+                  : 'border-transparent hover:bg-slate-50 text-slate-700'
+              }`}
+            >
+              <Crosshair className="w-4 h-4 text-teal-600" />
+              英文題型秒殺雷達
+            </button>
+            <button
               onClick={() => setView('mistakes')}
               className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition cursor-pointer border ${
                 view === 'mistakes'
@@ -305,6 +318,8 @@ export function App() {
                 />
               )}
             </>
+          ) : view === 'radar' ? (
+            <KeywordRadar />
           ) : view === 'mistakes' ? (
             <MistakeBook
               mistakeIds={progress.mistakeIds}
