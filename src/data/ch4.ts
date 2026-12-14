@@ -31,6 +31,17 @@ export const ch4Data: ChapterData = {
       ],
       formula: '\\frac{MU_X}{P_X} = \\frac{MU_Y}{P_Y} \\quad \\Longleftrightarrow \\quad MRS = \\frac{MU_X}{MU_Y} = \\frac{P_X}{P_Y}',
       formulaNote: '搭配預算限制式 P_X·X + P_Y·Y = I 聯立求解最適組合 (X*, Y*)。',
+      walkthrough: {
+        source: 'Ch.4 練習題 #2（Wendy 吃漢堡）',
+        miniQuestion: '漢堡單價 $4，吃第 1~5 個的邊際效用依序為 20, 16, 12, 8, 4；花在其他商品最後 1 元的邊際效用皆為 3。為達效用極大，Wendy 應吃幾個漢堡？',
+        mappings: [
+          { clue: '漢堡單價 $4', symbol: 'P_X', value: '4' },
+          { clue: '其他商品最後 1 元邊際效用 = 3', symbol: 'MU_Y / P_Y', value: '3' },
+          { clue: '要找的未知數（漢堡邊際效用）', symbol: 'MU_X', value: '待求' },
+        ],
+        substitutionLatex: '\\frac{MU_X}{4} = 3 \\implies MU_X = 12 \\implies \\text{查表對應第 } 3 \\text{ 個漢堡！}',
+        takeaway: '看到「最後 1 元邊際效用 = k」，直接把它當成公式右邊的 MU_Y/P_Y = k，反推 MU_X = k × P_X 再查表就秒殺！',
+      },
       examTip: '老師最愛考「比較 MRS 與 Px/Py 大小，判斷要多買 X 還是多買 Y」（如習題 #20、#28）。',
     },
     {
@@ -45,6 +56,17 @@ export const ch4Data: ChapterData = {
         '中立財（Neutral Good）：不產生效用（如素食者眼中的牛肉），無異曲線為水平線或垂直線。',
       ],
       formula: 'MRS = \\left|\\frac{dY}{dX}\\right| = \\frac{MU_X}{MU_Y}',
+      walkthrough: {
+        source: 'Ch.4 練習題 #28（蘋果與蓮霧）',
+        miniQuestion: '放棄 1 個蓮霧（Y），必須補 2 個蘋果（X）才能維持原效用。蘋果 $15、蓮霧 $25，消費者該怎麼調整？',
+        mappings: [
+          { clue: '放棄 1 個蓮霧', symbol: '\\Delta Y', value: '-1' },
+          { clue: '補 2 個蘋果', symbol: '\\Delta X', value: '+2' },
+          { clue: '蘋果 $15、蓮霧 $25', symbol: 'P_X / P_Y', value: '15 / 25 = 0.6' },
+        ],
+        substitutionLatex: 'MRS = \\left|\\frac{-1}{2}\\right| = 0.5 < \\frac{P_X}{P_Y} = \\frac{15}{25} = 0.6 \\implies \\frac{MU_X}{P_X} < \\frac{MU_Y}{P_Y}',
+        takeaway: '算出 MRS（主觀願意換的比例）後，直接跟市場價格比 Px/Py 比大小：MRS < Px/Py 代表 X 偏貴 → 少買蘋果 X、多買蓮霧 Y！',
+      },
       examTip: '完全互補品遇到價格變動時，「替代效果永遠為 0」，總效果全部來自所得效果！',
     },
     {
@@ -58,6 +80,17 @@ export const ch4Data: ChapterData = {
         '分段收費（如東華 KTV 題）：先寫出各區間的支出方程式，分段找折點與截距即可精準作圖。',
       ],
       formula: 'P_X X + P_Y Y = I \\quad \\Longrightarrow \\quad Y = \\frac{I}{P_Y} - \\frac{P_X}{P_Y} X',
+      walkthrough: {
+        source: 'Ch.4 練習題 #15（完全替代品角解）',
+        miniQuestion: '2 單位 x 等價於 1 單位 y（完全替代），Px = $1、Py = $3、所得 I = $30，如何分配預算？',
+        mappings: [
+          { clue: '2 單位 x 抵 1 單位 y', symbol: 'MU_x : MU_y', value: '1 : 2' },
+          { clue: 'x 價格 $1、y 價格 $3', symbol: 'P_x, P_y', value: '1, 3' },
+          { clue: '總預算 $30', symbol: 'I', value: '30' },
+        ],
+        substitutionLatex: '\\frac{MU_x}{P_x} = \\frac{1}{1} = 1 > \\frac{MU_y}{P_y} = \\frac{2}{3} \\implies \\text{全買 } x:\\; X^* = \\frac{I}{P_x} = \\frac{30}{1} = 30,\\; Y^* = 0',
+        takeaway: '完全替代品先比 CP 值（MU/P），贏的那一邊直接用預算線截距 I / P 全買光！',
+      },
     },
     {
       id: 'ch4-c4',
@@ -71,6 +104,16 @@ export const ch4Data: ChapterData = {
         '季芬財（Giffen Good）：極端劣等財，\\(|IE| > |SE|\\)，導致 \\(P_X \\downarrow\\) 反而買更少（違反需求法則）。',
       ],
       formula: 'TE = SE + IE',
+      walkthrough: {
+        source: 'Ch.4 練習題 #16（用正負號秒判財貨類型）',
+        miniQuestion: '當 x 降價時：總需求量上升（TE > 0）；替代效果使購買量增加（SE > 0），但所得效果卻使購買量減少（IE < 0）。請問 x 是什麼財？',
+        mappings: [
+          { clue: '降價 → 實質所得上升，IE 卻買更少', symbol: 'IE', value: '< 0（反向）' },
+          { clue: '降價 → 總需求量仍上升', symbol: 'TE = SE + IE', value: '> 0（符合需求法則）' },
+        ],
+        substitutionLatex: 'IE < 0 \\text{ (劣等財)},\\quad \\text{且 } |SE| > |IE| \\implies TE > 0 \\text{ (非季芬財)}',
+        takeaway: '判題兩步驟：(1) 先看 IE 方向決定正常/劣等財；(2) 再看 TE 有沒有違反需求法則決定是不是季芬財！',
+      },
       examTip: '注意「高所得家庭子女數較少」不能直接推論子女是劣等財，因為養育的機會成本上升屬於替代效果！',
     },
   ],

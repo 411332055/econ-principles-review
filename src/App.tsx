@@ -289,6 +289,7 @@ export function App() {
               {/* Active Step Body */}
               {activeStep === 'concept' && (
                 <StepConcept
+                  key={currentChapter.id}
                   chapter={currentChapter}
                   isCompleted={!!progress.completedSteps[`${currentChapter.id}:concept`]}
                   onCompleteAndNext={() => advanceStep(currentChapter.id, 'concept', 'lab')}
