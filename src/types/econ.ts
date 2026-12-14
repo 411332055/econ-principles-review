@@ -8,6 +8,20 @@ export interface TermPair {
   note: string;
 }
 
+export interface FormulaMapping {
+  clue: string; // e.g. '漢堡每個 $4'
+  symbol: string; // e.g. 'P_x'
+  value: string; // e.g. '4'
+}
+
+export interface FormulaWalkthrough {
+  source: string; // e.g. 'Ch.4 練習題 #2'
+  miniQuestion: string;
+  mappings: FormulaMapping[];
+  substitutionLatex: string; // Pure LaTeX showing formula -> substitution -> result
+  takeaway: string;
+}
+
 export interface ConceptCard {
   id: string;
   title: string;
@@ -16,6 +30,7 @@ export interface ConceptCard {
   bullets: string[];
   formula?: string; // Pure LaTeX without delimiters
   formulaNote?: string;
+  walkthrough?: FormulaWalkthrough;
   examTip?: string;
 }
 

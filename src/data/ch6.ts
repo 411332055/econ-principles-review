@@ -29,6 +29,16 @@ export const ch6Data: ChapterData = {
         '利潤極大化黃金法則：在 \\(MR = MC\\)（即 \\(P = MC\\) 且 MC 遞增段）決定產量 \\(Q^*\\)。',
       ],
       formula: 'P = AR = MR = MC',
+      walkthrough: {
+        source: 'Ch.6 經典計算 #1（三次成本求最適產量）',
+        miniQuestion: '已知成本函數 TC(Q) = 256 + 60Q − 12Q² + Q³，市場價格 P = $87，求利潤極大化產量 Q*？',
+        mappings: [
+          { clue: '對 TC 微分求邊際成本', symbol: 'MC(Q)', value: '60 - 24Q + 3Q²' },
+          { clue: '完全競爭價格 P = MR', symbol: 'P', value: '87' },
+        ],
+        substitutionLatex: '60 - 24Q + 3Q^2 = 87 \\implies 3Q^2 - 24Q - 27 = 0 \\implies (Q - 9)(Q + 1) = 0 \\implies Q^* = 9',
+        takeaway: '完全競爭題目只要給成本函數 TC(Q) 和市價 P，第一步無腦對 TC 微分得 MC，令 MC = P 解出正根（上升段）即可！',
+      },
     },
     {
       id: 'ch6-c2',
@@ -42,6 +52,17 @@ export const ch6Data: ChapterData = {
         '\\(P < \\min AVC\\)：連變動成本都賺不回來，賣越多虧越多，應立即**短期歇業（Q = 0）**。',
       ],
       formula: '\\text{短期歇業條件：} P < \\min AVC \\quad (\\text{即 } TR < TVC)',
+      walkthrough: {
+        source: 'Ch.6 核心精選 #4（虧損要不要關門？）',
+        miniQuestion: '某廠商產量 Q = 100、市價 P = $10、平均總成本 ATC = $12、平均變動成本 AVC = $8。短期應該繼續營業還是立刻歇業？',
+        mappings: [
+          { clue: '市價 P = $10 vs AVC = $8', symbol: 'P \\ge AVC', value: '10 ≥ 8（繼續營業！）' },
+          { clue: '繼續營業利潤 (P - ATC) × Q', symbol: '\\pi_{operate}', value: '(10 - 12) × 100 = -$200' },
+          { clue: '固定成本 (ATC - AVC) × Q', symbol: 'TFC', value: '(12 - 8) × 100 = $400' },
+        ],
+        substitutionLatex: '\\text{繼續營業虧 } \\$200 < \\text{歇業虧固定成本 } \\$400 \\implies \\text{短期應繼續營業！}',
+        takeaway: '考場秒殺法：根本不用先算總金額，只要先比 P 和 AVC——只要 P ≥ AVC 就繼續開門營業！',
+      },
       examTip: '完全競爭廠商的「短期供給曲線」＝ 位於 AVC 最低點以上的 MC 曲線！',
     },
     {
@@ -54,6 +75,16 @@ export const ch6Data: ChapterData = {
         '長期均衡點：所有留在市場的廠商皆賺取「零經濟利潤（但會計利潤為正）」，且生產在最低平均總成本（有效率規模）。',
       ],
       formula: 'P = MC = \\min ATC \\quad \\Longrightarrow \\quad \\text{Economic Profit} = 0',
+      walkthrough: {
+        source: 'Ch.6 長期均衡推導（銜接 Step 2 實驗室）',
+        miniQuestion: '若典型廠商的成本函數為 TC = 256 + 60Q − 12Q² + Q³，請問長期自由進出後的均衡市場價格 P* 與單廠產量 Q* 為何？',
+        mappings: [
+          { clue: '長期必在 ATC 最低點（MC = ATC）', symbol: 'MC = ATC', value: '60 - 24Q + 3Q² = 256/Q + 60 - 12Q + Q²' },
+          { clue: '化簡求解', symbol: 'Q^*', value: '8 單位' },
+        ],
+        substitutionLatex: '2Q^3 - 12Q^2 = 256 \\implies Q^* = 8,\\qquad P^* = ATC(8) = \\$60',
+        takeaway: '看到「長期均衡（long-run equilibrium）」，就聯想到三個等號一次成立：P = MC = min ATC，而且經濟利潤必等於 0！',
+      },
     },
   ],
   traps: [

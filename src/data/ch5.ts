@@ -29,6 +29,16 @@ export const ch5Data: ChapterData = {
         '正常利潤（Normal Profit）＝ 隱藏成本，也就是經濟利潤剛好為 0 時所賺到的會計利潤。',
       ],
       formula: '\\text{經濟利潤} = TR - (\\text{外顯成本} + \\text{隱藏成本}) = \\text{會計利潤} - \\text{隱藏成本}',
+      walkthrough: {
+        source: 'Ch.5 練習題 #3（Joe 買工廠的機會成本）',
+        miniQuestion: 'Joe 用自有存款 $200,000（銀行原本年息 3%）加上銀行貸款 $200,000（年息 6%）買下工廠，問每年總機會成本？',
+        mappings: [
+          { clue: '銀行貸款 $200,000 × 6%（真掏錢）', symbol: '\\text{外顯成本}', value: '$12,000' },
+          { clue: '自有資金 $200,000 × 3%（放棄利息）', symbol: '\\text{隱藏成本}', value: '$6,000' },
+        ],
+        substitutionLatex: '\\text{總機會成本} = 12,000 + 6,000 = \\$18,000',
+        takeaway: '做利潤／成本題先把數字丟進「外顯（有付現金）」與「隱藏（自己資源放棄的報酬）」兩個籃子，相加絕不漏項！',
+      },
       examTip: '算利息時切記區分「銀行借款利息 → 外顯成本」vs「自己存款放棄的利息 → 隱藏成本」（習題 #3、#28）。',
     },
     {
@@ -42,6 +52,16 @@ export const ch5Data: ChapterData = {
         '成本與產量的倒數關係：\\(MC = \\Delta TVC / \\Delta Q = w / MP_L\\)，因此 \\(MP_L\\) 遞減是 \\(MC\\) 最終上升的根本原因！',
       ],
       formula: 'MC = \\frac{w}{MP_L}, \\qquad AVC = \\frac{w}{AP_L}',
+      walkthrough: {
+        source: 'Ch.5 練習題 #20 & #27（邊際產量與邊際成本）',
+        miniQuestion: '雇用 12 位員工總產出 122 單位，雇用 13 位員工總產出 132 單位。求第 13 位員工的邊際產量 MP，以及當 MP 遞減時 MC 會怎麼變？',
+        mappings: [
+          { clue: '產量從 122 增加到 132', symbol: '\\Delta Q', value: '132 - 122 = 10' },
+          { clue: '員工從 12 增加到 13', symbol: '\\Delta L', value: '13 - 12 = 1' },
+        ],
+        substitutionLatex: 'MP_{13} = \\frac{\\Delta Q}{\\Delta L} = \\frac{132 - 122}{13 - 12} = 10,\\qquad MP_L \\downarrow \\implies MC = \\frac{w}{MP_L} \\uparrow',
+        takeaway: '記住 MC = w / MP_L：分母 MP_L 變小，分數 MC 一定變大！這一句可以直接解掉好幾題觀念選擇題。',
+      },
       examTip: '牢記對應關係：MC 最低點對應 MP_L 最高點；AVC 最低點對應 AP_L 最高點！',
     },
     {
@@ -56,6 +76,17 @@ export const ch5Data: ChapterData = {
         '順序陷阱：在 AVC 最低點時，MC = AVC，但因 AFC 仍在下降，此時 **ATC 仍在遞減階段**（還未到最低點）！',
       ],
       formula: 'MC = \\frac{dTC}{dQ} = \\frac{dTVC}{dQ}, \\quad ATC = AVC + AFC',
+      walkthrough: {
+        source: 'Ch.5 練習題 #10（Bert’s Bootery 算平均總成本）',
+        miniQuestion: '生產 20 雙靴子的總成本 TC 為 $400，第 21 雙靴子的邊際成本 MC 為 $83。求 21 雙靴子的平均總成本 ATC？',
+        mappings: [
+          { clue: '20 雙的總成本 $400', symbol: 'TC_{20}', value: '400' },
+          { clue: '第 21 雙的邊際成本 $83', symbol: 'MC_{21}', value: '83' },
+          { clue: '新總產量 21 雙', symbol: 'Q', value: '21' },
+        ],
+        substitutionLatex: 'TC_{21} = TC_{20} + MC_{21} = 400 + 83 = 483 \\implies ATC_{21} = \\frac{483}{21} = \\$23',
+        takeaway: 'MC 就是「多產 1 個的總成本增量」，所以遇到 TC(n) 與 MC(n+1)，直接相加得 TC(n+1)，再除以 (n+1) 就是 ATC！',
+      },
       examTip: '固定成本（如廠房租金或資本利率）變動只會移動 TFC、AFC 與 ATC，對 TVC、AVC、MC 完全沒有影響！',
     },
     {
@@ -69,6 +100,16 @@ export const ch5Data: ChapterData = {
         '規模不經濟（Diseconomies of Scale）：產量過大、LRATC 上升（原因：官僚協調無效率）。',
       ],
       formula: 'LRATC = \\frac{LTC}{Q}',
+      walkthrough: {
+        source: 'Ch.5 練習題 #36（判斷規模報酬）',
+        miniQuestion: '長期下 Firm A 生產 30 單位的總成本為 $1,200，生產 40 單位的總成本為 $1,600。請問 Firm A 呈現哪種規模報酬？',
+        mappings: [
+          { clue: '產量 30、總成本 $1,200', symbol: 'LRATC(30)', value: '1200 / 30 = $40' },
+          { clue: '產量 40、總成本 $1,600', symbol: 'LRATC(40)', value: '1600 / 40 = $40' },
+        ],
+        substitutionLatex: 'LRATC(30) = 40 = LRATC(40) \\implies \\text{規模報酬固定（Constant Returns to Scale）}',
+        takeaway: '看到長期總成本表，絕對不要直接看總成本上升！一律先除以 Q 算「每單位平均成本 LRATC」，再看它變大、變小或不變。',
+      },
     },
   ],
   traps: [
